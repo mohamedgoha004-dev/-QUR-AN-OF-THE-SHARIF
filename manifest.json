@@ -1,0 +1,10 @@
+{
+  "name": "Mohamed Goha - المصحف والأذكار",
+  "short_name": "مصحف MG",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbf8ef",
+  "theme_color": "#123c32",
+  "lang": "ar",
+  "dir": "rtl"
+}

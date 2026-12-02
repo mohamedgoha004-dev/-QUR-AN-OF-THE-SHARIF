@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c32">
+<meta name="description" content="Mohamed Goha - المصحف الكريم والأذكار والأدعية">
+<link rel="manifest" href="manifest.json">
+<title>Mohamed Goha | المصحف والأذكار</title>
+<style>
+:root{--green:#123c32;--green2:#1b5a49;--gold:#d8b56d;--cream:#fbf8ef;--ink:#26352f;--muted:#718078;--card:#fffdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--green),var(--green2));color:white;padding:24px 16px 20px;text-align:center;border-bottom:4px solid var(--gold)}
+.brand{font-size:13px;letter-spacing:2px;color:#f2d99d;font-weight:bold}.hero{font-size:27px;margin:9px 0 5px}.sub{font-size:13px;color:#e5eee8}
+nav{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:12px;background:#fffdf8;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #0000000b}
+nav button,.btn{border:0;border-radius:12px;padding:11px 14px;background:#e9eee9;color:var(--green);font-weight:bold;cursor:pointer;font-size:14px}
+nav button.active,.btn.primary{background:var(--green);color:white}main{max-width:950px;margin:18px auto;padding:0 13px 35px}.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid #e8e1d0;border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 4px 16px #163d3010}
+h2{font-size:21px;color:var(--green);margin:0 0 12px}h3{color:var(--green);margin:0 0 8px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:130px}
+select,input{width:100%;padding:12px;border:1px solid #d7ddcf;border-radius:11px;background:white;color:var(--ink);font-size:15px}
+.small{font-size:12px;color:var(--muted);line-height:1.8}.status{font-size:13px;color:var(--muted);margin-top:8px}
+.bismillah{text-align:center;font-size:25px;color:#96712b;padding:18px 0;line-height:1.9}
+.ayah{padding:15px 10px;border-bottom:1px solid #eee6d7;line-height:2.25;font-size:23px;text-align:justify}
+.ayah:last-child{border-bottom:0}.ayahnum{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);color:#987328;border-radius:50%;width:30px;height:30px;font-size:13px;margin:0 5px}
+.ayah-tools{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.ayah-tools button{font-size:12px;padding:7px 10px}
+.item{padding:14px 0;border-bottom:1px solid #eee6d7}.item:last-child{border:0}.item p{font-size:20px;line-height:2;margin:8px 0}.count{color:#987328;font-size:13px}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+#player{width:100%;margin-top:10px} .notice{background:#fff4d8;border:1px solid #ead49a;padding:12px;border-radius:12px;font-size:13px;line-height:1.8}
+@media(max-width:600px){.hero{font-size:23px}.ayah{font-size:21px}.card{padding:13px}nav{justify-content:stretch}nav button{flex:1;min-width:30%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">MG / MOHAMED GOHA</div>
+  <div class="hero">المصحف الشريف</div>
+  <div class="sub">القرآن الكريم • التلاوات • الأذكار • الأدعية</div>
+</header>
+<nav id="tabs">
+  <button class="active" data-tab="quran">المصحف</button>
+  <button data-tab="listen">استماع</button>
+  <button data-tab="adhkar">الأذكار</button>
+  <button data-tab="duaa">الأدعية</button>
+  <button data-tab="about">عن التطبيق</button>
+</nav>
+<main>
+<section id="quran" class="panel active">
+ <div class="card">
+  <h2>📖 اقرأ القرآن الكريم</h2>
+  <div class="row">
+   <div><label for="surahSelect" class="small">اختار السورة</label><select id="surahSelect"><option>جاري تحميل السور...</option></select></div>
+   <div><label for="qariSelect" class="small">القارئ للتشغيل</label><select id="qariSelect"><option value="ar.alafasy">مشاري العفاسي</option></select></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+   <button class="btn primary" id="loadSurah">عرض السورة</button>
+   <button class="btn" id="playSurah">استمع للسورة</button>
+  </div>
+  <div id="quranStatus" class="status">يتم تحميل بيانات المصحف عند توفر الإنترنت.</div>
+ </div>
+ <div class="card" id="surahCard"><div id="surahTitle"><h2>أهلاً بك</h2></div><div id="ayahs"><p class="small">اختار سورة لعرض آياتها.</p></div></div>
+</section>
+<section id="listen" class="panel">
+ <div class="card">
+  <h2>🎧 مكتبة الاستماع</h2>
+  <p>اختار القارئ والسورة ثم اضغط تشغيل. قائمة القرّاء تُحمّل من خدمة بيانات القرآن عند توفر الإنترنت.</p>
+  <div class="row"><div><label class="small">القارئ</label><select id="qariSelect2"><option value="ar.alafasy">مشاري العفاسي</option></select></div><div><label class="small">السورة</label><select id="surahSelect2"></select></div></div>
+  <button class="btn primary" id="playFromListen" style="margin-top:10px">تشغيل التلاوة</button>
+  <audio id="player" controls preload="none"></audio>
+  <div class="status" id="audioStatus">ملاحظة: توفر التسجيلات يعتمد على مصدر الصوت والاتصال بالإنترنت.</div>
+ </div>
+ <div class="notice">تضم الخدمة قرّاء متعددين بحسب ما توفره واجهة البيانات. ليست كل الروايات أو التسجيلات متاحة دائمًا، وبعض الصوتيات تحتاج إلى الإنترنت.</div>
+</section>
+<section id="adhkar" class="panel">
+ <div class="card"><h2>🌿 الأذكار</h2><div class="row"><button class="btn primary" data-kind="morning">أذكار الصباح</button><button class="btn" data-kind="evening">أذكار المساء</button><button class="btn" data-kind="after">بعد الصلاة</button></div><div id="adhkarList"></div></div>
+</section>
+<section id="duaa" class="panel">
+ <div class="card"><h2>🤲 الأدعية</h2><div class="row"><button class="btn primary" data-duaa="quran">أدعية قرآنية</button><button class="btn" data-duaa="daily">أدعية متنوعة</button><button class="btn" data-duaa="sleep">النوم والاستيقاظ</button></div><div id="duaaList"></div></div>
+</section>
+<section id="about" class="panel">
+ <div class="card"><h2>عن التطبيق</h2><p><strong>Mohamed Goha</strong> — مساحة بسيطة للقرآن الكريم والتلاوات والأذكار والأدعية.</p><p class="small">نسخة الويب الحالية تجلب نص القرآن وقوائم السور والقرّاء من خدمة خارجية عند الاتصال بالإنترنت. لا تعتبر هذه النسخة مكتبة كاملة تعمل دون إنترنت؛ يلزم تنزيل النصوص والتسجيلات وتجهيز التخزين المحلي لتحقيق ذلك.</p><div class="notice">للتثبيت: افتح رابط الموقع في المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق» إذا ظهر الخيار. يلزم نشر الملفات على استضافة HTTPS حتى تعمل خصائص التطبيق التقدمي بشكل صحيح.</div></div>
+</section>
+</main>
+<footer>صُنع بمحبة • MG / Mohamed Goha</footer>
+<script>
+const API='https://api.alquran.cloud/v1';
+const $=id=>document.getElementById(id);
+let surahs=[], editions=[], currentSurah=null;
+const fallbackQaris=[{identifier:'ar.alafasy',name:'مشاري العفاسي'},{identifier:'ar.abdulbasitmurattal',name:'عبد الباسط عبد الصمد (مرتل)'},{identifier:'ar.husary',name:'محمود خليل الحصري'},{identifier:'ar.minshawi',name:'محمد صديق المنشاوي'},{identifier:'ar.mahermuaiqly',name:'ماهر المعيقلي'},{identifier:'ar.abdurrahmaansudais',name:'عبد الرحمن السديس'},{identifier:'ar.shaatree',name:'أبو بكر الشاطري'}];
+const adhkar={
+ morning:[['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.','مرة واحدة'],['اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.','مرة واحدة'],['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.','3 مرات'],['سبحان الله وبحمده.','100 مرة']],
+ evening:[['أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.','مرة واحدة'],['اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.','مرة واحدة'],['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.','3 مرات'],['أعوذ بكلمات الله التامات من شر ما خلق.','3 مرات']],
+ after:[['أستغفر الله.','3 مرات'],['اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.','مرة واحدة'],['سبحان الله.','33 مرة'],['الحمد لله.','33 مرة'],['الله أكبر.','33 مرة']]
+};
+const duas={
+ quran:[['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.','البقرة: 201'],['رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً إِنَّكَ أَنتَ الْوَهَّابُ.','آل عمران: 8'],['رَّبِّ زِدْنِي عِلْمًا.','طه: 114'],['رَبَّنَا اغْفِرْ لَنَا وَلِوَالِدِينَا وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ.','إبراهيم: 41']],
+ daily:[['اللهم إني أسألك الهدى والتقى والعفاف والغنى.','دعاء نبوي'],['اللهم أعني على ذكرك وشكرك وحسن عبادتك.','دعاء نبوي'],['اللهم إني أسألك العفو والعافية في الدنيا والآخرة.','دعاء نبوي']],
+ sleep:[['باسمك اللهم أموت وأحيا.','عند النوم'],['الحمد لله الذي أحيانا بعدما أماتنا وإليه النشور.','عند الاستيقاظ'],['اللهم قني عذابك يوم تبعث عبادك.','قبل النوم']]
+};
+function fillSelect(el, list){el.innerHTML='';list.forEach(s=>{let o=document.createElement('option');o.value=s.number;o.textContent=`${s.number}. ${s.name}`;el.appendChild(o)})}
+function fillQaris(){
+ const lists=[...fallbackQaris];
+ if(editions.length){editions.forEach(e=>{if(!lists.some(q=>q.identifier===e.identifier))lists.push({identifier:e.identifier,name:e.name})})}
+ ['qariSelect','qariSelect2'].forEach(id=>{const el=$(id),prev=el.value;el.innerHTML='';lists.forEach(q=>{let o=document.createElement('option');o.value=q.identifier;o.textContent=q.name;el.appendChild(o)});if([...el.options].some(o=>o.value===prev))el.value=prev;});
+}
+async function init(){
+ fillQaris();
+ try{
+  const r=await fetch(API+'/surah');const j=await r.json();if(!j.data)throw Error('no data');
+  surahs=j.data;fillSelect($('surahSelect'),surahs);fillSelect($('surahSelect2'),surahs);
+  $('quranStatus').textContent=`تم تحميل قائمة السور (${surahs.length} سورة).`;
+  try{const er=await fetch(API+'/edition?format=audio&language=ar');const ej=await er.json();if(ej.data){editions=ej.data.filter(e=>e.type==='versebyverse'||e.format==='audio');fillQaris()}}catch(e){}
+  loadSurah(1);
+ }catch(e){$('quranStatus').textContent='تعذر تحميل السور. تأكد من الاتصال بالإنترنت ثم حدّث الصفحة.';$('surahTitle').innerHTML='<h2>المصحف الشريف</h2>'}
+}
+async function loadSurah(n){
+ if(!n)return;
+ $('quranStatus').textContent='جاري تحميل السورة...';
+ try{
+  const r=await fetch(`${API}/surah/${n}/quran-uthmani`),j=await r.json();if(!j.data)throw Error();
+  currentSurah=j.data;$('surahTitle').innerHTML=`<h2>${j.data.name}</h2><div class="small">${j.data.englishName} • ${j.data.numberOfAyahs} آية • ${j.data.revelationType==='Meccan'?'مكية':'مدنية'}</div>`;
+  $('ayahs').innerHTML=(n!==1&&n!==9?'<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>':'')+j.data.ayahs.map(a=>`<div class="ayah" id="ayah-${a.numberInSurah}">${a.text}<span class="ayahnum">${a.numberInSurah}</span><div class="ayah-tools"><button class="btn" onclick="playAyah(${a.number},'${$('qariSelect').value}')">▶ استماع للآية</button><button class="btn" onclick="copyAyah(${a.numberInSurah})">نسخ الآية</button></div></div>`).join('');
+  $('quranStatus').textContent='تم تحميل السورة.';
+ }catch(e){$('quranStatus').textContent='لم نتمكن من تحميل السورة. حاول مرة أخرى.'}
+}
+async function playAyah(globalNum,edition){
+ $('audioStatus').textContent='جاري تجهيز التلاوة...';
+ try{const r=await fetch(`${API}/ayah/${globalNum}/${edition}`),j=await r.json();if(!j.data||!j.data.audio)throw Error();$('player').src=j.data.audio;$('player').play();$('audioStatus').textContent='التلاوة جاهزة.';showTab('listen')}
+ catch(e){$('audioStatus').textContent='الصوت غير متاح لهذا القارئ أو الآية. جرّب قارئًا آخر.'}
+}
+async function playWholeSurah(n,edition){
+ $('audioStatus').textContent='جاري تجهيز التلاوة...';
+ try{const r=await fetch(`${API}/surah/${n}/${edition}`),j=await r.json();let url=j.data&&j.data.ayahs&&j.data.ayahs[0]&&j.data.ayahs[0].audio;if(!url)throw Error();$('player').src=url;$('player').play();$('audioStatus').textContent='بدأ تشغيل الصوت. قد تكون هذه تلاوة آية واحدة حسب المصدر.';showTab('listen')}
+ catch(e){$('audioStatus').textContent='تعذر تشغيل الصوت لهذا القارئ. جرّب قارئًا آخر.'}
+}
+function copyAyah(n){const a=currentSurah&&currentSurah.ayahs.find(x=>x.numberInSurah===n);if(a)navigator.clipboard?.writeText(a.text).then(()=>alert('تم نسخ الآية')).catch(()=>alert(a.text))}
+function showItems(el,data){el.innerHTML=data.map((x,i)=>`<div class="item"><p>${x[0]}</p><div class="count">${x[1]}</div></div>`).join('')}
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('loadSurah').onclick=()=>loadSurah(+$('surahSelect').value);
+$('playSurah').onclick=()=>playWholeSurah(+$('surahSelect').value,$('qariSelect').value);
+$('playFromListen').onclick=()=>playWholeSurah(+$('surahSelect2').value,$('qariSelect2').value);
+$('surahSelect').onchange=()=>{$('surahSelect2').value=$('surahSelect').value};
+$('surahSelect2').onchange=()=>{$('surahSelect').value=$('surahSelect2').value};
+$('qariSelect').onchange=()=>{$('qariSelect2').value=$('qariSelect').value};
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('primary',x===b));showItems($('adhkarList'),adhkar[b.dataset.kind])});
+document.querySelectorAll('[data-duaa]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-duaa]').forEach(x=>x.classList.toggle('primary',x===b));showItems($('duaaList'),duas[b.dataset.duaa])});
+showItems($('adhkarList'),adhkar.morning);showItems($('duaaList'),duas.quran);
+init();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
